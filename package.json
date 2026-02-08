@@ -1,0 +1,16 @@
+{
+  "name": "lua-script-loader",
+  "version": "1.0.0",
+  "description": "Protected Lua Script Loader with Browser Blocking",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "@vercel/kv": "^1.0.1"
+  },
+  "devDependencies": {
+    "vercel": "^33.0.0"
+  }
+}

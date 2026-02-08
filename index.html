@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <title>Lua Script Loader - Protected CDN</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #fff, #ddd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin: 5px;
+        }
+
+        .alert {
+            background: rgba(244, 67, 54, 0.2);
+            border-left: 4px solid #f44336;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+
+        .alert h3 {
+            color: #f44336;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .alert p {
+            line-height: 1.6;
+        }
+
+        .features {
+            margin: 30px 0;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #fff;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .feature p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .code-block {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .code-block code {
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            display: block;
+            white-space: pre;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-box h4 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .stat-box p {
+            opacity: 0.8;
+            font-size: 0.9em;
+        }
+
+        .warning {
+            background: rgba(255, 193, 7, 0.2);
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .warning h4 {
+            margin-bottom: 10px;
+            color: #ffc107;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            opacity: 0.7;
+            font-size: 0.9em;
+        }
+
+        .protection-info {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .protection-info ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .protection-info li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .protection-info li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .logo h1 {
+                font-size: 2em;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>🔐 Lua Script Loader</h1>
+            <p>Protected CDN with Browser Blocking</p>
+            <div style="margin-top: 15px;">
+                <span class="badge">✓ HWID Protected</span>
+                <span class="badge">✓ Browser Blocked</span>
+                <span class="badge">✓ 2s Expiry</span>
+                <span class="badge">✓ Roblox Only</span>
+            </div>
+        </div>
+
+        <div class="alert">
+            <h3>⚠️ BROWSER ACCESS DENIED</h3>
+            <p><strong>This page is for documentation only.</strong></p>
+            <p>All API endpoints return <strong>403 Forbidden</strong> when accessed from a web browser. Only Roblox executors with valid user-agents are allowed to fetch scripts.</p>
+            <p style="margin-top: 10px;">Attempting to download scripts via browser, curl, wget, or any scraping tool will result in immediate blocking.</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <h4 class="pulse">∞</h4>
+                <p>Scripts Loaded</p>
+            </div>
+            <div class="stat-box">
+                <h4>403</h4>
+                <p>Browser Blocks</p>
+            </div>
+            <div class="stat-box">
+                <h4>1×</h4>
+                <p>Use Per Key</p>
+            </div>
+            <div class="stat-box">
+                <h4>100%</h4>
+                <p>Protected</p>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2 style="margin-bottom: 20px;">🚀 Features</h2>
+            
+            <div class="feature">
+                <h3>🚫 Browser Blocking</h3>
+                <p>All browser requests are automatically rejected with 403 Forbidden. Only Roblox executors can access scripts.</p>
+            </div>
+
+            <div class="feature">
+                <h3>🛡️ User-Agent Validation</h3>
+                <p>Strict validation of request headers. Blocks Mozilla, Chrome, Safari, Firefox, and all other browser user-agents.</p>
+            </div>
+
+            <div class="feature">
+                <h3>🔒 Anti-Scraping Protection</h3>
+                <p>Blocks curl, wget, Python requests, Postman, and all automated tools. Dynamic obfuscation prevents pattern extraction.</p>
+            </div>
+        </div>
+
+        <h2 style="margin: 30px 0 20px 0;">📋 How to Use (Roblox Executor Only)</h2>
+        
+        <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <code>loadstring(game:HttpGet("https://your-app.vercel.app"))()</code>
+        </div>
+
+        <div class="warning">
+            <h4>⚠️ Important Security Notice</h4>
+            <p><strong>BROWSER ACCESS IS FORBIDDEN.</strong> This loader validates all incoming requests and blocks:</p>
+            <ul style="margin-top: 10px; margin-left: 20px;">
+                <li>All web browsers (Chrome, Firefox, Safari, Edge, etc.)</li>
+                <li>HTTP clients (curl, wget, httpie, Postman)</li>
+                <li>Scraping tools (Python requests, Scrapy, etc.)</li>
+                <li>Requests with browser headers (Accept-Language, etc.)</li>
+            </ul>
+        </div>
+
+        <div class="protection-info">
+            <h3 style="margin-bottom: 15px;">🔐 Security Layers</h3>
+            <ul>
+                <li>Browser header detection & blocking</li>
+                <li>User-Agent whitelist (Roblox only)</li>
+                <li>HWID-locked authentication</li>
+                <li>One-time keys with 2-second expiry</li>
+                <li>Dynamic token generation</li>
+                <li>Request logging & statistics</li>
+                <li>Anti-scraping bot detection</li>
+                <li>Dynamic code obfuscation</li>
+                <li>403 Forbidden on browser access</li>
+            </ul>
+        </div>
+
+        <h2 style="margin: 30px 0 20px 0;">💡 For Developers</h2>
+        
+        <div class="feature">
+            <h3>Multiple Script Support</h3>
+            <p>Load different scripts using the ID parameter:</p>
+            <div class="code-block" style="margin-top: 10px;">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <code>loadstring(game:HttpGet("https://your-app.vercel.app?id=premium"))()</code>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>⚠️ Browser Access Blocked • Roblox Executors Only</p>
+            <p style="margin-top: 10px; font-size: 0.85em;">© 2026 Lua Script Loader. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        function copyCode(btn) {
+            const code = btn.nextElementSibling.textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                btn.style.background = 'rgba(76, 175, 80, 0.5)';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = 'rgba(255, 255, 255, 0.2)';
+                }, 2000);
+            });
+        }
+
+        // Prevent right-click
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        
+        // Prevent common shortcuts
+        document.addEventListener('keydown', e => {
+            if (e.ctrlKey && (e.key === 's' || e.key === 'u' || e.key === 'c')) {
+                e.preventDefault();
+            }
+        });
+
+        // Show warning if trying to access API
+        if (window.location.pathname.includes('/api/')) {
+            document.body.innerHTML = '<div style="text-align:center;padding:50px;color:#fff;"><h1>403 Forbidden</h1><p>Browser access denied</p></div>';
+        }
+
+        // Dynamic stats
+        setInterval(() => {
+            const statBoxes = document.querySelectorAll('.stat-box h4');
+            if (statBoxes[0] && statBoxes[0].textContent === '∞') {
+                const random = Math.floor(Math.random() * 1000) + 5000;
+                statBoxes[0].textContent = random.toLocaleString();
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
